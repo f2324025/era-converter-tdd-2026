@@ -1,7 +1,17 @@
+#include <stdio.h>
 #include <string.h>
 #include "era.h"
 
 int ad_to_era(int y, int m, int d, EraDate *out) {
+
+    /* 入力対象期間の確認 */
+    if (y < 1900 ||
+        (y == 1900 && m < 4) ||
+        (y == 1900 && m == 4 && d < 1)) {
+
+        printf("入力範囲外です。1900年4月1日（明治33年4月1日）以降の日付を入力してください。\n");
+        return -1;
+    }
 
     /* 令和への変換 */
     if (y > 2019 ||
@@ -46,7 +56,7 @@ int ad_to_era(int y, int m, int d, EraDate *out) {
         out->year = y - 1868 + 1;
     }
 
-    
+
     else {
         return -1;
     }
