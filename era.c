@@ -3,16 +3,54 @@
 
 int ad_to_era(int y, int m, int d, EraDate *out) {
 
-    /* 令和の開始日より前の場合 */
-    if (y < 2019 ||
-        (y == 2019 && m < 5) ||
-        (y == 2019 && m == 5 && d < 1)) {
+    /* 令和への変換 */
+    if (y > 2019 ||
+        (y == 2019 && m >= 5)) {
+
+        strcpy(out->era, "令和");
+        out->year = y - 2019 + 1;
+    }
+
+    /* 平成への変換 */
+    else if (y > 1989 ||
+             (y == 1989 && m > 1) ||
+             (y == 1989 && m == 1 && d >= 8)) {
+
+        strcpy(out->era, "平成");
+        out->year = y - 1989 + 1;
+    }
+
+    /* 昭和への変換 */
+    else if (y > 1926 ||
+             (y == 1926 && m == 12 && d >= 25)) {
+
+        strcpy(out->era, "昭和");
+        out->year = y - 1926 + 1;
+    }
+
+    /* 大正への変換 */
+    else if (y > 1912 ||
+             (y == 1912 && m > 7) ||
+             (y == 1912 && m == 7 && d >= 30)) {
+
+        strcpy(out->era, "大正");
+        out->year = y - 1912 + 1;
+    }
+
+    /* 明治への変換 */
+    else if (y > 1868 ||
+             (y == 1868 && m > 10) ||
+             (y == 1868 && m == 10 && d >= 23)) {
+
+        strcpy(out->era, "明治");
+        out->year = y - 1868 + 1;
+    }
+
+    
+    else {
         return -1;
     }
 
-    /* 西暦から令和への変換 */
-    strcpy(out->era, "令和");
-    out->year = y - 2019 + 1;
     out->month = m;
     out->day = d;
 
