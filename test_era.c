@@ -1,0 +1,19 @@
+#include <assert.h>
+#include <string.h>
+#include <stdio.h>
+#include "era.h"
+
+int main(void){
+    EraDate result = {0};
+
+    /*テストケース①*/
+    assert(ad_to_era(2025, 12, 21, &result) == 0);
+    assert(strcmp(result.era, "令和") == 0);
+    assert(result.year == 7);
+    assert(result.month == 12);
+    assert(result.day == 21);
+
+    printf("テスト成功\n");
+
+    return 0;
+}
