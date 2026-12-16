@@ -27,6 +27,13 @@ int main(void){
     assert(result.month == 12);
     assert(result.day == 21);
 
+    /* テストケース④*/
+    assert(ad_to_era(1913, 3, 12, &result) == 0);
+    assert(strcmp(result.era, "大正") == 0);
+    assert(result.year == 2);
+    assert(result.month == 3);
+    assert(result.day == 12);
+
     printf("テスト成功\n");
 
     return 0;
