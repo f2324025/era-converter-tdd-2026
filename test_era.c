@@ -41,6 +41,9 @@ int main(void){
     assert(result.month == 5);
     assert(result.day == 1);
 
+    /* テストケース⑥ */
+    assert(ad_to_era(1899, 1, 3, &result) == -1);
+
     printf("テスト成功\n");
 
     return 0;
