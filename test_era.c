@@ -12,6 +12,13 @@ int main(void){
     assert(result.year == 7);
     assert(result.month == 12);
     assert(result.day == 21);
+    
+    /*テストケース②*/
+    assert(ad_to_era(2015, 10, 2, &result) == 0);
+    assert(strcmp(result.era, "平成") == 0);
+    assert(result.year == 27);
+    assert(result.month == 10);
+    assert(result.day == 2);
 
     printf("テスト成功\n");
 
