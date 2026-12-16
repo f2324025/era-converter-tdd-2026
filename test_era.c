@@ -34,6 +34,13 @@ int main(void){
     assert(result.month == 3);
     assert(result.day == 12);
 
+    /* テストケース⑤*/
+    assert(ad_to_era(1900, 5, 1, &result) == 0);
+    assert(strcmp(result.era, "明治") == 0);
+    assert(result.year == 33);
+    assert(result.month == 5);
+    assert(result.day == 1);
+
     printf("テスト成功\n");
 
     return 0;
