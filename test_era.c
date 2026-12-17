@@ -137,6 +137,7 @@ int main(void) {
     printf("変換結果：%d年%d月%d日\n\n",
            year, month, day);
 
+<<<<<<< HEAD
     /*テストケース⑪*/
     printf("テストケース⑪\n");
 
@@ -151,6 +152,15 @@ int main(void) {
     printf("変換結果：%d年%d月%d日\n\n",
            year, month, day);
 
+    /*テストケース⑫*/
+    printf("テストケース⑫\n");
+
+    assert(era_date_to_gregorian(
+        "明治", 32, 3, 31,
+        &year, &month, &day) == -1);
+
+=======
+>>>>>>> parent of 959f052 (テストケース⑩を追加し、テストケース⑩の成功を確認)
     /*すべてのテストが成功した場合*/
     printf("\nテスト成功\n");
 
