@@ -72,6 +72,48 @@ int era_date_to_gregorian(
     const char *era, int era_year, int month, int day,
     int *year, int *out_month, int *out_day) {
 
-    /* 元号から西暦への変換処理は未実装 */
-    return -1;
+    /* 令和から西暦への変換 */
+    if (strcmp(era, "令和") == 0) {
+        *year = 2019 + era_year - 1;
+    }
+
+    /* 平成から西暦への変換 */
+    else if (strcmp(era, "平成") == 0) {
+        *year = 1989 + era_year - 1;
+    }
+
+    /* 昭和から西暦への変換 */
+    else if (strcmp(era, "昭和") == 0) {
+        *year = 1926 + era_year - 1;
+    }
+
+    /* 大正から西暦への変換 */
+    else if (strcmp(era, "大正") == 0) {
+        *year = 1912 + era_year - 1;
+    }
+
+    /* 明治から西暦への変換 */
+    else if (strcmp(era, "明治") == 0) {
+        *year = 1868 + era_year - 1;
+    }
+
+    /* 対応していない元号 */
+    else {
+        return -1;
+    }
+
+    /* 入力対象期間の確認 */
+    if (*year < 1900 ||
+        (*year == 1900 && month < 4) ||
+        (*year == 1900 && month == 4 && day < 1)) {
+
+        printf("入力範囲外です。1900年4月1日（明治33年4月1日）以降の日付を入力してください。\n");
+        return -1;
+    }
+
+    /* 月と日は共通処理 */
+    *out_month = month;
+    *out_day = day;
+
+    return 0;
 }
