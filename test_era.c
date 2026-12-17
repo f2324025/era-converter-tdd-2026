@@ -60,6 +60,25 @@ int main(void) {
     printf("テストケース⑥\n");
     assert(ad_to_era(1899, 1, 3, &result) == -1);
 
+    /* テストケース⑦*/
+    int year = 0;
+    int month = 0;
+    int day = 0;
+
+    printf("\nテストケース⑦\n");
+
+    assert(era_date_to_gregorian(
+        "令和", 7, 12, 21,
+        &year, &month, &day) == 0);
+
+    assert(year == 2025);
+    assert(month == 12);
+    assert(day == 21);
+
+    printf("変換結果：%d年%d月%d日\n\n",
+        year, month, day);
+
+
     /*すべてのテストが成功した場合*/
     printf("\nテスト成功\n");
 

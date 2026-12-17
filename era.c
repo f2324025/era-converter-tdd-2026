@@ -66,3 +66,12 @@ int ad_to_era(int y, int m, int d, EraDate *out) {
 
     return 0;
 }
+
+/* 元号から西暦への変換 */
+int era_date_to_gregorian(
+    const char *era, int era_year, int month, int day,
+    int *year, int *out_month, int *out_day) {
+
+    /* 元号から西暦への変換処理は未実装 */
+    return -1;
+}
