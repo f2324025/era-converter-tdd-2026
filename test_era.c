@@ -79,6 +79,20 @@ int main(void) {
         year, month, day);
 
 
+    /*テストケース⑧*/
+        printf("テストケース⑧\n");
+
+        assert(era_date_to_gregorian(
+            "平成", 27, 10, 2,
+            &year, &month, &day) == 0);
+
+        assert(year == 2015);
+        assert(month == 10);
+        assert(day == 2);
+
+        printf("変換結果：%d年%d月%d日\n\n",
+            year, month, day);
+
     /*すべてのテストが成功した場合*/
     printf("\nテスト成功\n");
 
