@@ -150,7 +150,6 @@ int main(void) {
     printf("変換結果：%d年%d月%d日\n\n",
            year, month, day);
 
-
     /*テストケース⑫*/
     printf("テストケース⑫\n");
 
