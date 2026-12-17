@@ -93,6 +93,50 @@ int main(void) {
         printf("変換結果：%d年%d月%d日\n\n",
             year, month, day);
 
+ /* テストケース⑨：昭和から西暦への変換 */
+    printf("テストケース⑨\n");
+
+    assert(era_date_to_gregorian(
+        "昭和", 61, 12, 21,
+        &year, &month, &day) == 0);
+
+    assert(year == 1986);
+    assert(month == 12);
+    assert(day == 21);
+
+    printf("変換結果：%d年%d月%d日\n\n",
+           year, month, day);
+
+
+ /* テストケース⑨：昭和から西暦への変換 */
+    printf("テストケース⑨\n");
+
+    assert(era_date_to_gregorian(
+        "昭和", 61, 12, 21,
+        &year, &month, &day) == 0);
+
+    assert(year == 1986);
+    assert(month == 12);
+    assert(day == 21);
+
+    printf("変換結果：%d年%d月%d日\n\n",
+           year, month, day);
+
+
+    /*テストケース⑩*/
+    printf("テストケース⑩\n");
+
+    assert(era_date_to_gregorian(
+        "大正", 2, 3, 12,
+        &year, &month, &day) == 0);
+
+    assert(year == 1913);
+    assert(month == 3);
+    assert(day == 12);
+
+    printf("変換結果：%d年%d月%d日\n\n",
+           year, month, day);
+
     /*すべてのテストが成功した場合*/
     printf("\nテスト成功\n");
 
