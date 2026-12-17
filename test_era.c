@@ -151,6 +151,13 @@ int main(void) {
     printf("変換結果：%d年%d月%d日\n\n",
            year, month, day);
 
+    /*テストケース⑫*/
+    printf("テストケース⑫\n");
+
+    assert(era_date_to_gregorian(
+        "明治", 32, 3, 31,
+        &year, &month, &day) == -1);
+
     /*すべてのテストが成功した場合*/
     printf("\nテスト成功\n");
 
