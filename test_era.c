@@ -3,48 +3,65 @@
 #include <stdio.h>
 #include "era.h"
 
-int main(void){
+int main(void) {
     EraDate result = {0};
 
     /*テストケース①*/
+    printf("テストケース①\n");
     assert(ad_to_era(2025, 12, 21, &result) == 0);
     assert(strcmp(result.era, "令和") == 0);
     assert(result.year == 7);
     assert(result.month == 12);
     assert(result.day == 21);
-    
+    printf("変換結果：%s%d年%d月%d日\n\n",
+           result.era, result.year, result.month, result.day);
+
     /*テストケース②*/
+    printf("テストケース②\n");
     assert(ad_to_era(2015, 10, 2, &result) == 0);
     assert(strcmp(result.era, "平成") == 0);
     assert(result.year == 27);
     assert(result.month == 10);
     assert(result.day == 2);
+    printf("変換結果：%s%d年%d月%d日\n\n",
+           result.era, result.year, result.month, result.day);
 
-    /* テストケース③*/
+    /*テストケース③*/
+    printf("テストケース③\n");
     assert(ad_to_era(1986, 12, 21, &result) == 0);
     assert(strcmp(result.era, "昭和") == 0);
     assert(result.year == 61);
     assert(result.month == 12);
     assert(result.day == 21);
+    printf("変換結果：%s%d年%d月%d日\n\n",
+           result.era, result.year, result.month, result.day);
 
-    /* テストケース④*/
+    /*テストケース④*/
+    printf("テストケース④\n");
     assert(ad_to_era(1913, 3, 12, &result) == 0);
     assert(strcmp(result.era, "大正") == 0);
     assert(result.year == 2);
     assert(result.month == 3);
     assert(result.day == 12);
+    printf("変換結果：%s%d年%d月%d日\n\n",
+           result.era, result.year, result.month, result.day);
 
-    /* テストケース⑤*/
+    /*テストケース⑤*/
+    printf("テストケース⑤\n");
     assert(ad_to_era(1900, 5, 1, &result) == 0);
     assert(strcmp(result.era, "明治") == 0);
     assert(result.year == 33);
     assert(result.month == 5);
     assert(result.day == 1);
+    printf("変換結果：%s%d年%d月%d日\n\n",
+           result.era, result.year, result.month, result.day);
 
-    /* テストケース⑥ */
+    /*テストケース⑥*/
+    printf("テストケース⑥\n");
     assert(ad_to_era(1899, 1, 3, &result) == -1);
 
-    printf("テスト成功\n");
+    /*すべてのテストが成功した場合*/
+    printf("\nテスト成功\n");
 
     return 0;
 }
